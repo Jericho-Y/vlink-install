@@ -9,7 +9,8 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=
 unset CDPATH BASH_ENV ENV PYTHONPATH PYTHONHOME LD_PRELOAD LD_LIBRARY_PATH
 cd /
 die(){ printf '%s\n' "$*" >&2; exit 1; }
-[[ $EUID == 0 && $# == 0 && -t 0 && -t 1 && -t 2 ]] || die '请在 Linux root 的 SSH 终端运行，安装码在提示后输入。'
+[[ $# == 0 || ( $# == 1 && ${1-} == 'restore' ) ]] || die '版别识别码不匹配。本入口使用 restore，解密安装码请在提示后输入。'
+[[ $EUID == 0 && -t 0 && -t 1 && -t 2 ]] || die '请在 Linux root 的 SSH 终端运行，安装码在提示后输入。'
 [[ $(uname -sm) == 'Linux x86_64' && -r /etc/os-release ]] || die '需要 x86_64 Linux。'
 os=$(awk -F= '$1=="ID"{gsub(/"/,"",$2);print $2}' /etc/os-release)
 ver=$(awk -F= '$1=="VERSION_ID"{gsub(/"/,"",$2);print $2}' /etc/os-release)
