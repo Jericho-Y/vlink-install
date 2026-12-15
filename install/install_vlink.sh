@@ -9,7 +9,12 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=
 unset CDPATH BASH_ENV ENV PYTHONPATH PYTHONHOME LD_PRELOAD LD_LIBRARY_PATH
 cd /
 die(){ printf '%s\n' "$*" >&2; exit 1; }
-[[ $# == 0 || ( $# == 1 && ${1-} == 'panel' ) ]] || die '版别识别码不匹配。本入口使用 panel，解密安装码请在提示后输入。'
+[[ $# -le 1 ]] || die '只接受一个公开识别码，安装码请在提示后输入。'
+case "${1-}" in
+  ''|panel) origin=github ;;
+  panel-vlink) origin=vlink ;;
+  *) die '识别码不匹配。本入口使用 panel 或 panel-vlink，解密安装码请在提示后输入。' ;;
+esac
 [[ $EUID == 0 && -t 0 && -t 1 && -t 2 ]] || die '请在 Linux root 的 SSH 终端运行，安装码在提示后输入。'
 [[ $(uname -sm) == 'Linux x86_64' && -r /etc/os-release ]] || die '需要 x86_64 Linux。'
 os=$(awk -F= '$1=="ID"{gsub(/"/,"",$2);print $2}' /etc/os-release)
@@ -119,8 +124,8 @@ def transfer(url,file,size):
 
 
 def fetch(urls,file,size,pin):
-    for idx,url in enumerate(urls):
-        print('下载源',('GitHub','新加坡备用源')[idx],flush=True)
+    for url in urls:
+        print('下载源','新加坡备用源' if url.startswith(MIRROR) else 'GitHub',flush=True)
         if file.stat().st_size>=size:
             if check_file(file,size,pin):
                 return
@@ -195,7 +200,7 @@ def extract(file,dest,role,version):
             '安装包和启动入口的版本不匹配。')
 
 
-def main(role,version,pin,size,plainpin):
+def main(role,version,pin,size,plainpin,origin='github'):
     import fcntl
     os.umask(0o077)
     require(os.geteuid()==0 and sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty(),'必须在 root 交互终端运行。')
@@ -218,7 +223,9 @@ def main(role,version,pin,size,plainpin):
     except OSError:
         raise RuntimeError('同版安装包正在下载。') from None
     name=role+'-v'+version+'.enc'
-    fetch((GITHUB+'v'+version+'/'+name,MIRROR+name),partial,size,pin)
+    require(origin in ('github','vlink'),'下载源无效。')
+    sources=(GITHUB+'v'+version+'/'+name,MIRROR+name)
+    fetch(sources if origin=='github' else sources[::-1],partial,size,pin)
     plain=stage/'sealed.zip'
     with warnings.catch_warnings():
         warnings.simplefilter('error',getpass.GetPassWarning)
@@ -251,7 +258,7 @@ if __name__=='__main__':
         sys.exit(str(exc) if type(exc)==RuntimeError else '安装包处理未完成。'+type(exc).__name__)
 
 VLINK_LOADER
-/usr/bin/python3 -IB "$stage/open.py" 'panel' '3.0.0-rc.2' 'f3d596be1586d4ac2ea90efe28219f29fbfe93d4bc27c0be3beeab2a2021cc69' '175112809' 'dcb561168c7f99e061734142e6acc437b59114a16d2aa9aadfac7852e502a0c6'
+/usr/bin/python3 -IB "$stage/open.py" 'panel' '3.0.0-rc.2' 'f3d596be1586d4ac2ea90efe28219f29fbfe93d4bc27c0be3beeab2a2021cc69' '175112809' 'dcb561168c7f99e061734142e6acc437b59114a16d2aa9aadfac7852e502a0c6' "$origin"
 /usr/bin/python3 -IB "$stage/app/deployment/installer-v3/src/main.py"
 }
 vlink_install "$@"

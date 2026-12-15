@@ -9,7 +9,12 @@ export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin LC_ALL=
 unset CDPATH BASH_ENV ENV PYTHONPATH PYTHONHOME LD_PRELOAD LD_LIBRARY_PATH
 cd /
 die(){ printf '%s\n' "$*" >&2; exit 1; }
-[[ $# == 0 || ( $# == 1 && ${1-} == 'restore' ) ]] || die '版别识别码不匹配。本入口使用 restore，解密安装码请在提示后输入。'
+[[ $# -le 1 ]] || die '只接受一个公开识别码，安装码请在提示后输入。'
+case "${1-}" in
+  ''|restore) origin=github ;;
+  restore-vlink) origin=vlink ;;
+  *) die '识别码不匹配。本入口使用 restore 或 restore-vlink，解密安装码请在提示后输入。' ;;
+esac
 [[ $EUID == 0 && -t 0 && -t 1 && -t 2 ]] || die '请在 Linux root 的 SSH 终端运行，安装码在提示后输入。'
 [[ $(uname -sm) == 'Linux x86_64' && -r /etc/os-release ]] || die '需要 x86_64 Linux。'
 os=$(awk -F= '$1=="ID"{gsub(/"/,"",$2);print $2}' /etc/os-release)
@@ -119,8 +124,8 @@ def transfer(url,file,size):
 
 
 def fetch(urls,file,size,pin):
-    for idx,url in enumerate(urls):
-        print('下载源',('GitHub','新加坡备用源')[idx],flush=True)
+    for url in urls:
+        print('下载源','新加坡备用源' if url.startswith(MIRROR) else 'GitHub',flush=True)
         if file.stat().st_size>=size:
             if check_file(file,size,pin):
                 return
@@ -195,7 +200,7 @@ def extract(file,dest,role,version):
             '安装包和启动入口的版本不匹配。')
 
 
-def main(role,version,pin,size,plainpin):
+def main(role,version,pin,size,plainpin,origin='github'):
     import fcntl
     os.umask(0o077)
     require(os.geteuid()==0 and sys.stdin.isatty() and sys.stdout.isatty() and sys.stderr.isatty(),'必须在 root 交互终端运行。')
@@ -218,7 +223,9 @@ def main(role,version,pin,size,plainpin):
     except OSError:
         raise RuntimeError('同版安装包正在下载。') from None
     name=role+'-v'+version+'.enc'
-    fetch((GITHUB+'v'+version+'/'+name,MIRROR+name),partial,size,pin)
+    require(origin in ('github','vlink'),'下载源无效。')
+    sources=(GITHUB+'v'+version+'/'+name,MIRROR+name)
+    fetch(sources if origin=='github' else sources[::-1],partial,size,pin)
     plain=stage/'sealed.zip'
     with warnings.catch_warnings():
         warnings.simplefilter('error',getpass.GetPassWarning)
@@ -251,7 +258,7 @@ if __name__=='__main__':
         sys.exit(str(exc) if type(exc)==RuntimeError else '安装包处理未完成。'+type(exc).__name__)
 
 VLINK_LOADER
-/usr/bin/python3 -IB "$stage/open.py" 'restore' '3.0.0-rc.2' '46b772f3acb3df59db648862e46aa4db98bb8719d62134a35347e8a3fd894cc7' '175148783' '17ed894c0ddaa6d4b8d29040b0c63e7853dfba3df129ce405d1921cd39a01f81'
+/usr/bin/python3 -IB "$stage/open.py" 'restore' '3.0.0-rc.2' '46b772f3acb3df59db648862e46aa4db98bb8719d62134a35347e8a3fd894cc7' '175148783' '17ed894c0ddaa6d4b8d29040b0c63e7853dfba3df129ce405d1921cd39a01f81' "$origin"
 /usr/bin/python3 -IB "$stage/app/deployment/installer-v3/src/main.py"
 }
 vlink_install "$@"
