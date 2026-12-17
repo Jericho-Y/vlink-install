@@ -1,0 +1,92 @@
+# VLink 安装与维护
+
+[下载 1.0.5](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.5) · [直接校验](#下载后先校验) · [遇到问题](#遇到问题)
+
+VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节点。可以在同一台机器上安装，也可以让不同服务器分别承担管理和节点工作。这个仓库提供官方安装入口、发布记录和校验值。
+
+## 开始安装
+
+在 **Linux 服务器的 root 交互终端** 中执行下列任意一条命令。请先进入由 root 管理的空目录，命令会在当前目录写入 `install_vlink.sh`。建议先对有业务的主机做好备份。
+
+**GitHub**
+
+```bash
+curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel
+```
+
+**新加坡备用源**
+
+```bash
+curl -qfsS https://vlink.ovbin.net/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel-vlink
+```
+
+如果系统只有 GNU wget，可使用以下命令。
+
+```bash
+wget -O install_vlink.sh https://vlink.ovbin.net/install/install_vlink.sh && bash install_vlink.sh panel-vlink
+```
+
+已下载的入口会优先使用所选来源，下载核心或组件失败时尝试另一来源。若第一条命令连入口也没能下载，请直接换用另一条。
+
+| 选项 | 安装内容 | 适用情况 |
+| --- | --- | --- |
+| 1 | 管理后台和用户网站 | 先建站，稍后再添加节点 |
+| 2 | 管理后台、用户网站和本机节点 | 只有一台服务器，想同时建站和部署节点 |
+| 3 | 节点 | 已经有平台，并有权接入新服务器 |
+| M | 环境检查和备份恢复 | 先检查机器，或从已有备份恢复 |
+
+系统支持 x86_64、使用 systemd 的 Debian 12 / 13 及 Ubuntu 22.04 / 24.04 / 26.04 LTS。需有 Bash、OpenSSL、系统 CA 证书和 curl 或 GNU wget。安装组件和检查依赖需要联网。网站和 HY2 需有效的 TLS 证书，独立 VLESS 节点无需申请网站证书。
+
+安装器先读取 CPU、可用内存、Swap、磁盘和现有服务。它会列出建议和变更范围，经确认后再处理 Swap、BBR 等主机设置，核对持久化配置，最后安装所需组件、调整项目参数并部署。**没有最低总内存限制**。小内存主机可按建议增加 Swap，实际容量仍受磁盘、内核支持和业务负载影响。
+
+## 下载后先校验
+
+如果只想验证下载，请先单独执行上方命令中 `&&` 左侧的部分，再运行下面的命令。常规入口默认优先从 GitHub 下载。
+
+```bash
+sha256sum install_vlink.sh
+bash install_vlink.sh --check
+```
+
+也可执行 `bash install_vlink.sh --check panel-vlink` 优先检查备用源。检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
+
+| 1.0.5 入口 | SHA-256 |
+| --- | --- |
+| [常规安装](install/install_vlink.sh) | `590b15d3e69d13df3527ad62b8c22e59ef95113f2d548f6581e43cfed74aa3de` |
+| [历史归档恢复](install/restore/install_vlink.sh) | `b5b7179642f08f2f9af8f58f552ca85b979f48166a441596070662a3d1f2f673` |
+
+每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.5)。
+
+## 维护和恢复
+
+安装后在同一台主机以 root 运行 `vlink`。用 `vlink info` 查看实例状态，用 `vlink optimize` 查看优化建议。下载新入口不会自动升级正在运行的实例。升级前请保存备份和独立恢复密钥。
+
+仅持有兼容的历史加密归档和配套恢复密钥时，才需要下面的恢复入口。新装和普通升级使用上面的常规入口。恢复工具不附带任何业务数据、密钥或节点身份。
+
+<details>
+<summary>历史归档恢复命令</summary>
+
+**GitHub**
+
+```bash
+curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore
+```
+
+**新加坡备用源**
+
+```bash
+curl -qfsS https://vlink.ovbin.net/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore-vlink
+```
+
+在新主机选择 M 后按归档类型继续。可用 `bash install_vlink.sh --check restore` 或 `bash install_vlink.sh --check restore-vlink` 检查对应核心。备份解密仍需原密钥。
+
+</details>
+
+旧的 `panel.sh`、`v3.sh` 兼容常规入口，`restore.sh`、`r3.sh` 兼容恢复入口。新安装请直接使用上方命令。历史提交及旧版本附件仍使用各自原有格式。
+
+## 遇到问题
+
+- 组件下载中断时可重跑相同命令。只要仍有进展，慢速本身不会触发切源。单次下载仍有超时限制。遇到摘要或证书错误，请核对服务器时间、网络和入口版本，保留校验。
+- 1.0.4 在首次下载组件或建库前的 Composer 审计步骤中断，或 1.0.2、1.0.3 在依赖安装阶段中断时，保留原安装记录、站点和数据库，重新下载同类入口。向导核对原版文件、记录和断点状态，已有专用库时还会核对空库。通过新版依赖审计后才能继续。其他版本的中断请先用原版本检查。请勿删除状态文件、重建原库或关闭审计。
+- 节点已安装但仍隐藏时，请按提示从独立环境验收后再发布。端口、云防火墙、解析和证书都可能影响访问。
+- 反馈时提供系统版本、入口版本、所选步骤和脱敏后的错误。请勿公开完整日志、个人邮箱、IP、管理路径、订阅、密钥、密码或备份。
