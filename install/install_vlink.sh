@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLink 1.0.5 | panel | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.5-r2 | panel | HTTPS + SHA-256 + OpenSSL
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +8,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.5/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.5-r2/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -61,15 +61,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.5.txt' "$work/parameter" '65' 'd57bdb6f6169bba6dab3f553a09ff2966738083f1e0a8f932a08bbeb640b7488'
-fetch 'panel-v1.0.5.enc' "$work/controller" '254096' 'eeb76def8a7e297f1e93fadd8e9ef7171f3d9ae037d52abe1240417307c0b258'
+fetch 'bootstrap-v1.0.5-r2.txt' "$work/parameter" '65' 'f041de230c85f273acbc4cc5ba3a7690dc82bd2bb0fac98857deb38395f383f8'
+fetch 'panel-v1.0.5-r2.enc' "$work/controller" '256016' '9aa98c913a2b272e4e25261573edbfa97a86ef057e18aebb98c40ed8cb876f46'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '254064' '6c4d3925f140c7e9c43e3383721cac1b08c060d1331ca0ce148a69034626263d' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '255984' '5bc1930473e0ff3625fc0d8b558917cdb2ff714e024095dc2cd1d4d76ca850c7' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.5 panel 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.5-r2 panel 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
