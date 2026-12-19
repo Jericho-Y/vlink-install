@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLink 1.0.7 | panel | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.8 | panel | HTTPS + SHA-256 + OpenSSL
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +8,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.7/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.8/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -61,15 +61,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.7.txt' "$work/parameter" '65' 'f4bc4c1ea0ee5b1edc940de42a87245bf7e45557750ffc794a2ddecbd008f5d6'
-fetch 'panel-v1.0.7.enc' "$work/controller" '264432' '0526eb28f602eb458995ed155ac2913b040eb81ef8131cbe56567b71529339cc'
+fetch 'bootstrap-v1.0.8.txt' "$work/parameter" '65' 'dc854c08e38200bc8a575f62cc878401337c036ea05dc05608d9a558d3224748'
+fetch 'panel-v1.0.8.enc' "$work/controller" '267344' 'faee180b44b6b8471205052f0e7db2d1761fecf46c51785a69fb514c6f4295c9'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '264405' 'e02ca9af193658b51817ad12b29234eae332dd56625a3c25cfcbda51baa1f368' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '267325' 'a3860219e846533abc10f468505010cec177318022cd7e0ce5808efce4aff3ca' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.7 panel 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.8 panel 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
