@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLink 1.0.8 | restore | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.9 | restore | HTTPS + SHA-256 + OpenSSL
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +8,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.8/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.9/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -61,15 +61,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.8.txt' "$work/parameter" '65' 'dc854c08e38200bc8a575f62cc878401337c036ea05dc05608d9a558d3224748'
-fetch 'restore-v1.0.8.enc' "$work/controller" '319264' '6553c47396a1d0c4ab0cf410e54ef36e3314271593e968dafd1051e87ee34e99'
+fetch 'bootstrap-v1.0.9.txt' "$work/parameter" '65' 'aac3580a9ec6dbc829566b06a86bc611eab9a6901f2b16e49988ed95a273243d'
+fetch 'restore-v1.0.9.enc' "$work/controller" '325568' '46dd8cb448b1f6820f9dec9d4b61540d1cabdf766b3fdaceada9869783b56286'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '319246' 'b289bdf238326c5f762a87847a1e6cfbfbde49cd4c9d313d3070c68ab37df32e' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '325546' '75240f572a1bce0b7c77452a4c739d51e9fa9d18a59ef25dfc4c1f5cd0a947d1' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.8 restore 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.9 restore 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
