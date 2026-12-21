@@ -1,8 +1,10 @@
 # VLink 安装与维护
 
-[下载 1.0.9](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.9) · [直接校验](#下载后先校验) · [遇到问题](#遇到问题)
+[下载 1.0.9-r2](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.9-r2) · [直接校验](#下载后先校验) · [遇到问题](#遇到问题)
 
 VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节点。 新建和重建的节点容器通过本机 127.0.0.2 直连 Cloudflare 官方加密 DNS。部署需要本机该回环地址的 TCP 和 UDP 53 端口可用，且可访问官方 DoH。可以在同一台机器上安装，也可以让不同服务器分别承担管理和节点工作。这个仓库提供官方安装入口、发布记录和校验值。
+
+1.0.9-r2 修复了部分 Linux 主机下载参数文件时出现的文件大小限制错误。应用版本仍为 1.0.9。已安装的站点无须为此重装。
 
 [Windows 客户端说明](windows/README.md)　Windows 上若严格路由拦截 localhost 登录回调，可在客户端单独设置 IPv4 回环优先。保留 TUN、严格路由和 DNS 防护。Linux 安装器不会改动客户端。
 
@@ -58,12 +60,12 @@ bash install_vlink.sh --check
 
 也可执行 `bash install_vlink.sh --check panel-vlink` 优先检查备用源。检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
 
-| 1.0.9 入口 | SHA-256 |
+| 1.0.9-r2 入口 | SHA-256 |
 | --- | --- |
-| [常规安装](install/install_vlink.sh) | `83623f51a90dfb75b434298b9a6fdb9724595833cc5cb1d5402a99eca9c26ba6` |
-| [历史归档恢复](install/restore/install_vlink.sh) | `7f36daf1e8ce4d433fb2c3deb09a65a07433a117b4a1ce5280a32cc9d238995e` |
+| [常规安装](install/install_vlink.sh) | `225f2fae96d4754be3e5ab369c3bcbfa564ffc28dbd14f8fd49821545ecb6263` |
+| [历史归档恢复](install/restore/install_vlink.sh) | `eddf1e3412860347538731e8d600a171539c896940c9d3cf76a279a3520d7c06` |
 
-每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.9)。
+每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.9-r2)。
 
 ## 维护和恢复
 
