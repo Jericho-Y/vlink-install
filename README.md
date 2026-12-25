@@ -6,7 +6,7 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 
 **1.0.12 按需下载。** 网站包约 16.1 MiB，保留启动必需的 Composer 依赖。首次需要验收线路时再自动取回约 22.2 MiB 的 Mihomo，无法取得时待验收节点保持隐藏。节点和自动证书组件按配置下载。
 
-入口启动后按服务器实际网络比较可用来源。大组件先取小样本，过慢或停滞时尝试其他来源，仍核对长度和 SHA-256。部分有可信摘要的 Debian、Ubuntu、Docker 软件包可临时使用国内或境外镜像。首次下载入口、单一来源和第三方工具内部下载不保证切换。
+入口启动后按服务器实际网络比较可用来源。大组件先取小样本，过慢或停滞时尝试其他来源，仍核对长度和 SHA-256。部分有可信摘要的 Debian、Ubuntu、Docker 软件包可临时使用国内或境外镜像。单一来源和第三方工具内部下载不保证切换。
 
 运行 `vlink runtime` 或在本版维护菜单选择运行环境检查。原生站点可在确认后自动下载同系列 PHP 和配套扩展，验证通过并备份后短暂停止本站 PHP、队列和调度进行切换。检查或下载失败可保留原环境，切换失败会尝试回滚。共享组件、宝塔软件和节点只检查，未设置定时升级。本版未运行安装、测速、升级或回滚测试。
 
@@ -25,6 +25,16 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 已完成安装的受管实例可用同类入口选择升级。若 1.0.5 安装尚未完成，请先用[原版入口](https://github.com/Jericho-Y/vlink-install/tree/v1.0.5-r3/install)继续安装。保留站点、数据库和安装记录。
 
 ## 开始安装
+
+**推荐用双源命令安装或升级**
+
+在 Linux 服务器的 root 交互终端运行，需 Bash 4.3+、curl 和 sha256sum。GitHub 与新加坡备用源同时下载同一提交的入口。先通过 SHA-256 校验的脚本只运行一次。每路连接限时 5 秒，每路最多下载 15 秒。两个入口都失败时停止，不运行本地旧文件。退出时清理临时目录。
+
+~~~bash
+bash -c 'c=43b4d523507695406ea9d096cbfb72aa42d424d6; h=63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865; d=$(mktemp -d /tmp/vlink.XXXXXXXX) || exit 1; trap "wait; rm -f $d/a $d/b $d/run; rmdir $d" EXIT; get(){ curl -qfs --connect-timeout 5 -m 15 --max-filesize 65536 "$2" -o "$d/$1" && echo "$h  $d/$1" | sha256sum -c --status - && ln "$d/$1" "$d/run" 2>/dev/null; }; get a https://raw.githubusercontent.com/Jericho-Y/vlink-install/$c/install/install_vlink.sh & get b https://vlink.ovbin.net/install/$c.sh & wait -n || wait; [ -f "$d/run" ] || { echo "两个入口均未下载成功或校验失败" >&2; exit 1; }; bash "$d/run" panel'
+~~~
+
+**手动选择单个来源**
 
 在 **Linux 服务器的 root 交互终端** 中执行下列任意一条命令。请先进入由 root 管理的空目录，命令会在当前目录写入 `install_vlink.sh`。建议先对有业务的主机做好备份。
 
@@ -46,7 +56,7 @@ curl -qfsS https://vlink.ovbin.net/install/install_vlink.sh -o install_vlink.sh 
 wget -O install_vlink.sh https://vlink.ovbin.net/install/install_vlink.sh && bash install_vlink.sh panel-vlink
 ```
 
-入口启动后可自动比较来源。若第一条命令连入口也没能下载，请直接换用另一条。
+入口启动后可自动比较来源。若手动指定的来源无法下载入口，请使用上方双源命令。
 
 | 选项 | 安装内容 | 适用情况 |
 | --- | --- | --- |
