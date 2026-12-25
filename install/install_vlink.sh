@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLink 1.0.9-r2 | panel | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.10 | panel | HTTPS + SHA-256 + OpenSSL
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +8,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.9-r2/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.10/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -62,15 +62,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.9-r2.txt' "$work/parameter" '65' 'b29c45aeca9673ed59b388d87d71295c45b3f7eda88a921c9e5d894e85dbda7b'
-fetch 'panel-v1.0.9-r2.enc' "$work/controller" '273200' '665e725354cf672c4aff92fd7a3095e5674370ee46d6dfce3bb1324023fc6bcb'
+fetch 'bootstrap-v1.0.10.txt' "$work/parameter" '65' '95c43e151b202a60e8f0fa9ceaf24cf3d74b0b92bb88672fbc1d96641f7c6b24'
+fetch 'panel-v1.0.10.enc' "$work/controller" '273488' '537dfc0690291213b276e12b842a1ad05ee067f7610ee8db0669e9ef2c0e19bc'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '273170' '9a6b965e7b5847b88367ed0a6fee8b80d906f3a44dcea47a247ac95d6cb45d71' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '273459' '6de8e0a766666a0ea9307880c21b3dcc3e5e988cb0c4f0bf60afc2d27a12fad9' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.9-r2 panel 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.10 panel 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
