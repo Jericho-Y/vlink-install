@@ -26,13 +26,17 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 
 ## 开始安装
 
-**推荐用下面一行安装或升级**
+**一行安装或升级**
 
-在 Linux 服务器的 root 交互式 Bash 终端执行，需要 curl 和 sha256sum。先从 GitHub 下载入口，失败、超过 6 秒或 SHA-256 不匹配时才尝试新加坡。两处都不通过就停止。入口在内存中校验后运行，后续组件仍按实际网速选源。
+在 Linux 服务器的 root 交互式 Bash 终端执行。先请求 GitHub，下载失败或 6 秒内未完成才尝试新加坡。两处都下载失败就停止。需要 curl 和 sha256sum。
 
 ~~~bash
-(c=43b4d523507695406ea9d096cbfb72aa42d424d6;for u in raw.githubusercontent.com/Jericho-Y/vlink-install/$c/install/install_vlink.sh vlink.ovbin.net/install/$c.sh;do s=$(curl -qfsSm6 --max-filesize 65536 https://$u)&&[[ $(sha256sum<<<"$s") = 63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865* ]]&&break;done&&bash -c "$s")
+(c=c9a392f3d6ac87d3676284ce86e29c0be1f20964;for u in raw.githubusercontent.com/Jericho-Y/vlink-install/$c/i vlink.ovbin.net/install/$c.sh;do s=$(curl -qfsm6 https://$u)&&break;done&&bash -c "$s")
 ~~~
+
+引导通过 HTTPS 从固定提交或对应镜像取得。它会先校验内置安装入口的 SHA-256，再启动入口核对核心与组件。短命令本身不含引导文件的独立摘要，须信任提供引导的站点。后续组件仍按实际网速选源。
+
+**手动选择单个来源**
 
 **手动选择单个来源**
 
