@@ -26,12 +26,12 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 
 ## 开始安装
 
-**推荐用双源命令安装或升级**
+**推荐用下面一行安装或升级**
 
-在 Linux 服务器的 root 交互终端运行，需 Bash 4.3+、curl 和 sha256sum。GitHub 与新加坡备用源同时下载同一提交的入口。先通过 SHA-256 校验的脚本只运行一次。每路连接限时 5 秒，每路最多下载 15 秒。两个入口都失败时停止，不运行本地旧文件。退出时清理临时目录。
+在 Linux 服务器的 root 交互式 Bash 终端执行，需要 curl 和 sha256sum。先从 GitHub 下载入口，失败、超过 6 秒或 SHA-256 不匹配时才尝试新加坡。两处都不通过就停止。入口在内存中校验后运行，后续组件仍按实际网速选源。
 
 ~~~bash
-bash -c 'c=43b4d523507695406ea9d096cbfb72aa42d424d6; h=63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865; d=$(mktemp -d /tmp/vlink.XXXXXXXX) || exit 1; trap "wait; rm -f $d/a $d/b $d/run; rmdir $d" EXIT; get(){ curl -qfs --connect-timeout 5 -m 15 --max-filesize 65536 "$2" -o "$d/$1" && echo "$h  $d/$1" | sha256sum -c --status - && ln "$d/$1" "$d/run" 2>/dev/null; }; get a https://raw.githubusercontent.com/Jericho-Y/vlink-install/$c/install/install_vlink.sh & get b https://vlink.ovbin.net/install/$c.sh & wait -n || wait; [ -f "$d/run" ] || { echo "两个入口均未下载成功或校验失败" >&2; exit 1; }; bash "$d/run" panel'
+(c=43b4d523507695406ea9d096cbfb72aa42d424d6;for u in raw.githubusercontent.com/Jericho-Y/vlink-install/$c/install/install_vlink.sh vlink.ovbin.net/install/$c.sh;do s=$(curl -qfsSm6 --max-filesize 65536 https://$u)&&[[ $(sha256sum<<<"$s") = 63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865* ]]&&break;done&&bash -c "$s")
 ~~~
 
 **手动选择单个来源**
