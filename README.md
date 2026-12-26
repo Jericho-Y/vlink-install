@@ -29,16 +29,16 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 在 Linux 服务器的 root 交互终端中进入空目录，运行以下命令。请先备份已有业务。
 
 ```bash
-curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/6a145d37d995c20a9da7d1dce62776bc7f1f455d/vlink.sh && bash vlink.sh
+curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh && bash vlink.sh
 ```
 
-**指定版本时使用下面这条命令**，只改末尾的版本号。它从 main 获取版本选择脚本，脚本会随发布更新。上面的固定命令始终使用同一份脚本。
+**指定版本时**，把收到的六位代号加到命令末尾。未指定时使用本次默认版本。
 
 ~~~bash
-curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/vlink.sh && bash vlink.sh 1.0.12
+curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh && bash vlink.sh NTRAU4
 ~~~
 
-已有本版脚本时直接运行 `bash vlink.sh 1.0.12`。可选版本为 1.0.12、1.0.11、1.0.10、1.0.9-r2、1.0.9、1.0.8、1.0.7、1.0.6、1.0.5-r3。版本不在列表中会停止。历史版可能存在已知问题，旧版能下载不代表能完成安装。
+代号区分大小写，未收录的代号会停止安装。历史版本可能存在已知问题。
 
 | 选项 | 安装内容 | 适用情况 |
 | --- | --- | --- |
@@ -64,7 +64,7 @@ bash vlink.sh --check
 
 | 1.0.12 入口 | SHA-256 |
 | --- | --- |
-| [固定版 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/6a145d37d995c20a9da7d1dce62776bc7f1f455d/vlink.sh) | `d904b3f4a77667681560d51da95ecbadf29aca2dada3d34bf683a8dac79a2f29` |
+| [本次 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh) | `1efefe136dda9d15680872e9e57ebcce808ef1e0ca8ffbaddeb48bef06b4579e` |
 | [原始常规入口](install/install_vlink.sh) | `63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865` |
 | [历史归档恢复](install/restore/install_vlink.sh) | `099cdd53b3aab6a0e8a2210764f340de2f54fae51a287a134fc79a243f03b46f` |
 
