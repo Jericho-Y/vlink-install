@@ -29,8 +29,16 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 在 Linux 服务器的 root 交互终端中进入空目录，运行以下命令。请先备份已有业务。
 
 ```bash
-curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/43b4d523507695406ea9d096cbfb72aa42d424d6/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel
+curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/6a145d37d995c20a9da7d1dce62776bc7f1f455d/vlink.sh && bash vlink.sh
 ```
+
+**指定版本时使用下面这条命令**，只改末尾的版本号。它从 main 获取版本选择脚本，脚本会随发布更新。上面的固定命令始终使用同一份脚本。
+
+~~~bash
+curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/vlink.sh && bash vlink.sh 1.0.12
+~~~
+
+已有本版脚本时直接运行 `bash vlink.sh 1.0.12`。可选版本为 1.0.12、1.0.11、1.0.10、1.0.9-r2、1.0.9、1.0.8、1.0.7、1.0.6、1.0.5-r3。版本不在列表中会停止。历史版可能存在已知问题，旧版能下载不代表能完成安装。
 
 | 选项 | 安装内容 | 适用情况 |
 | --- | --- | --- |
@@ -45,18 +53,19 @@ curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/43b4d523507
 
 ## 下载后先校验
 
-如果只想验证下载，请先单独执行上方命令中 `&&` 左侧的部分，再运行下面的命令。
+如果只想验证下载，请先单独执行上方固定命令中 `&&` 左侧的部分，再运行下面的命令。
 
 ```bash
-sha256sum install_vlink.sh
-bash install_vlink.sh --check
+sha256sum vlink.sh
+bash vlink.sh --check
 ```
 
 检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
 
 | 1.0.12 入口 | SHA-256 |
 | --- | --- |
-| [常规安装](install/install_vlink.sh) | `63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865` |
+| [固定版 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/6a145d37d995c20a9da7d1dce62776bc7f1f455d/vlink.sh) | `d904b3f4a77667681560d51da95ecbadf29aca2dada3d34bf683a8dac79a2f29` |
+| [原始常规入口](install/install_vlink.sh) | `63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865` |
 | [历史归档恢复](install/restore/install_vlink.sh) | `099cdd53b3aab6a0e8a2210764f340de2f54fae51a287a134fc79a243f03b46f` |
 
 每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.12)。
