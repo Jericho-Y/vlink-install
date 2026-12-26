@@ -26,41 +26,11 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 
 ## 开始安装
 
-**一行安装或升级**
-
-在 Linux 服务器的 root 交互式 Bash 终端执行。先请求 GitHub，下载失败或 6 秒内未完成才尝试新加坡。两处都下载失败就停止。需要 curl 和 sha256sum。
-
-~~~bash
-(c=c9a392f3d6ac87d3676284ce86e29c0be1f20964;for u in raw.githubusercontent.com/Jericho-Y/vlink-install/$c/i vlink.ovbin.net/install/$c.sh;do s=$(curl -qfsm6 https://$u)&&break;done&&bash -c "$s")
-~~~
-
-引导通过 HTTPS 从固定提交或对应镜像取得。它会先校验内置安装入口的 SHA-256，再启动入口核对核心与组件。短命令本身不含引导文件的独立摘要，须信任提供引导的站点。后续组件仍按实际网速选源。
-
-**手动选择单个来源**
-
-**手动选择单个来源**
-
-在 **Linux 服务器的 root 交互终端** 中执行下列任意一条命令。请先进入由 root 管理的空目录，命令会在当前目录写入 `install_vlink.sh`。建议先对有业务的主机做好备份。
-
-**GitHub**
+在 Linux 服务器的 root 交互终端中进入空目录，运行以下命令。请先备份已有业务。
 
 ```bash
-curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel
+curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/43b4d523507695406ea9d096cbfb72aa42d424d6/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel
 ```
-
-**新加坡备用源**
-
-```bash
-curl -qfsS https://vlink.ovbin.net/install/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh panel-vlink
-```
-
-如果系统只有 GNU wget，可使用以下命令。
-
-```bash
-wget -O install_vlink.sh https://vlink.ovbin.net/install/install_vlink.sh && bash install_vlink.sh panel-vlink
-```
-
-入口启动后可自动比较来源。若手动指定的来源无法下载入口，请使用上方双源命令。
 
 | 选项 | 安装内容 | 适用情况 |
 | --- | --- | --- |
@@ -82,7 +52,7 @@ sha256sum install_vlink.sh
 bash install_vlink.sh --check
 ```
 
-也可执行 `bash install_vlink.sh --check panel-vlink` 检查备用入口。检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
+检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
 
 | 1.0.12 入口 | SHA-256 |
 | --- | --- |
@@ -103,16 +73,10 @@ bash install_vlink.sh --check
 **GitHub**
 
 ```bash
-curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/main/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore
+curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/43b4d523507695406ea9d096cbfb72aa42d424d6/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore
 ```
 
-**新加坡备用源**
-
-```bash
-curl -qfsS https://vlink.ovbin.net/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore-vlink
-```
-
-在新主机选择 M 后按归档类型继续。可用 `bash install_vlink.sh --check restore` 或 `bash install_vlink.sh --check restore-vlink` 检查对应核心。备份解密仍需原密钥。
+在新主机选择 M 后按归档类型继续。可用 `bash install_vlink.sh --check restore` 检查对应核心。备份解密仍需原密钥。
 
 </details>
 
