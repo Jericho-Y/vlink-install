@@ -30,8 +30,14 @@ fi
 f=$(mktemp /var/tmp/vlink-entry.XXXXXXXXXX)
 trap 'rm -f -- "$f"' EXIT
 trap 'exit 130' HUP INT TERM
-curl -qfsS --connect-timeout 8 --max-time 35 --retry 1 --max-filesize 65536 \
-  "https://raw.githubusercontent.com/Jericho-Y/vlink-install/$commit/install/install_vlink.sh" -o "$f" \
-  || die 'GitHub 入口下载失败，已停止。'
+url="https://raw.githubusercontent.com/Jericho-Y/vlink-install/$commit/install/install_vlink.sh"
+if command -v curl >/dev/null; then
+  curl -qfsS --connect-timeout 8 --max-time 35 --retry 1 --max-filesize 65536 "$url" -o "$f"
+elif command -v wget >/dev/null; then
+  timeout 75 wget --no-config --no-netrc --no-hsts --https-only --max-redirect=0 \
+    --timeout=15 --tries=2 -qO- "$url" | head -c 65537 >"$f"
+else
+  die '需要 curl 或 GNU wget。'
+fi || die 'GitHub 入口下载失败，已停止。'
 printf '%s  %s\n' "$pin" "$f" | sha256sum --check --status - || die '入口 SHA-256 校验失败，已停止。'
 bash "$f" "${options[@]}" panel
