@@ -29,13 +29,13 @@ VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节�
 在 Linux 服务器的 root 交互终端中进入空目录，运行以下命令。请先备份已有业务。
 
 ```bash
-curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh && bash vlink.sh
+if [ -f /usr/bin/curl ];then curl -fsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;else wget -O vlink.sh https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;fi && bash vlink.sh
 ```
 
-**指定版本时**，把收到的六位代号加到命令末尾。未指定时使用本次默认版本。
+不填代号时安装最新正式版。**指定版本时**，只需在末尾加上六位代号。
 
 ~~~bash
-curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh && bash vlink.sh NTRAU4
+if [ -f /usr/bin/curl ];then curl -fsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;else wget -O vlink.sh https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;fi && bash vlink.sh NTRAU4
 ~~~
 
 代号区分大小写，未收录的代号会停止安装。历史版本可能存在已知问题。
@@ -53,7 +53,7 @@ curl -qfsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vli
 
 ## 下载后先校验
 
-如果只想验证下载，请先单独执行上方固定命令中 `&&` 左侧的部分，再运行下面的命令。
+如果只想验证下载，请先执行上方命令中 `&&` 左侧的部分，下载成功后再运行下面的命令。
 
 ```bash
 sha256sum vlink.sh
@@ -64,7 +64,8 @@ bash vlink.sh --check
 
 | 1.0.12 入口 | SHA-256 |
 | --- | --- |
-| [本次 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh) | `1efefe136dda9d15680872e9e57ebcce808ef1e0ca8ffbaddeb48bef06b4579e` |
+| [当前 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh) | `83a07bc494e320d096af9b5f88c33a79dc1fc56077f6a41e02d59367c130d76a` |
+| [原固定版 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/NTRAU4/vlink.sh) | `1efefe136dda9d15680872e9e57ebcce808ef1e0ca8ffbaddeb48bef06b4579e` |
 | [原始常规入口](install/install_vlink.sh) | `63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865` |
 | [历史归档恢复](install/restore/install_vlink.sh) | `099cdd53b3aab6a0e8a2210764f340de2f54fae51a287a134fc79a243f03b46f` |
 
