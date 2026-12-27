@@ -9,9 +9,10 @@ die() { printf '%s\n' "$*" >&2; exit 1; }
 options=()
 if [[ ${1-} == --check ]]; then options+=(--check); shift; fi
 (( $# <= 1 )) || die '用法：bash vlink.sh [--check] [版本代号]'
-version=${1-NTRAU4}
+version=${1-R7FQ9C}
 version=${version#v}
 case "$version" in
+  R7FQ9C|$'\x31\x2e\x30\x2e\x31\x33') version=R7FQ9C; commit=0bf99bf9678eee98cae8870b2dd7f46530e2f20f; pin=a28a08c6c9ca67e5069655a0a6479398bbaf2b63306b8503b54967578f8dcf23 ;;
   NTRAU4|$'\x31\x2e\x30\x2e\x31\x32') version=NTRAU4; commit=43b4d523507695406ea9d096cbfb72aa42d424d6; pin=63124e2e1e91ecee308f684dbdaa1fab94e30a08e46760dd37445c12a5c5a865 ;;
   NH5T3N|$'\x31\x2e\x30\x2e\x31\x31') version=NH5T3N; commit=66952cd862f6a3f7a1a69a0d6f2d901542535f89; pin=ebe306f3aa4907fb24e3525568a51061f6991593fa8a812313491798e926a37d ;;
   QY3U25|$'\x31\x2e\x30\x2e\x31\x30') version=QY3U25; commit=bfae5ef576a4891928c9d9915437ddc824c2ef68; pin=7f8069282dc366eed5c5de83dcca7c4849d34cd0357f8fd3676b19d726ba6346 ;;
@@ -21,10 +22,10 @@ case "$version" in
   M8SFTQ|$'\x31\x2e\x30\x2e\x37') version=M8SFTQ; commit=f8e4f174bf8137c898c84b0920a2ee1daf67396e; pin=b5ac341d0ccc88c12ac89e250157891788b3942c5af1e1f95cb23eb9602eeb8d ;;
   K3YERP|$'\x31\x2e\x30\x2e\x36') version=K3YERP; commit=0ba3d9d6ad960855c5a1f17f9c8be30c030834c1; pin=4ee6fe4840f0bd16a36c247ba21dd47591c920f009b15ef71cd164211e4ba1c2 ;;
   RKATUS|$'\x31\x2e\x30\x2e\x35\x2d\x72\x33') version=RKATUS; commit=0014f96ee895be28ba6ccb4512b560f2e2cd846d; pin=b9295339292e82691538961a79852c8fc369f88a82e7a705204c7226f7f056c3 ;;
-  *) die '可用版本代号：NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
+  *) die '可用版本代号：R7FQ9C NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
 esac
 printf 'VLink %s\n' "$version"
-if [[ $version != NTRAU4 ]]; then
+if [[ $version != R7FQ9C ]]; then
   printf '%s\n' '已选择历史版本，可能存在已知问题或未修复的安全风险。' >&2
 fi
 f=$(mktemp /var/tmp/vlink-entry.XXXXXXXXXX)
