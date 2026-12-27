@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# VLink 1.0.12 | restore | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.13 | restore | HTTPS + SHA-256 + OpenSSL
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +8,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.12/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.13/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -96,15 +96,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.12.txt' "$work/parameter" '65' '30854315481b959d2f7b930190c7570db0b94039980f86d6fd3b22dc151ba072'
-fetch 'restore-v1.0.12.enc' "$work/controller" '349328' 'f6fbe63a64e116f949e87a94649dc3a4f110d96fe0a1b68ee05b15fcf3955bda'
+fetch 'bootstrap-v1.0.13.txt' "$work/parameter" '65' 'da49a1a9852623e0e0488a69bf4a97934d1b9744df101421f7c17e63bc1b73ba'
+fetch 'restore-v1.0.13.enc' "$work/controller" '352192' '72145303c4a5de9e8eae2f66881fb6e17ed66d251529916312c93e9923d8ff73'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '349301' '6a72e8a8421180f9198380aa5724a1c88800c1467fe370aa92c9ac30ceb7e854' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '352165' 'e16a1cd1e876d87579d9cb282b894eaac31fe9e3e44a5c11e9a078de39bd1bb5' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.12 restore 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.13 restore 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
