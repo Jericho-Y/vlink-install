@@ -9,9 +9,10 @@ die() { printf '%s\n' "$*" >&2; exit 1; }
 options=()
 if [[ ${1-} == --check ]]; then options+=(--check); shift; fi
 (( $# <= 1 )) || die '用法：bash vlink.sh [--check] [版本代号]'
-version=${1-FM8Q3K}
+version=${1-H7P9W3}
 version=${version#v}
 case "$version" in
+  H7P9W3|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x35') version=H7P9W3; commit=a9e9a5437288a7bc521604653393423f5d0b46fa; pin=b9c7abc34517a1cf8e58649f2d00c0782a1559aa48082bedf12669528f0a3139 ;;
   FM8Q3K|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x34') version=FM8Q3K; commit=5ef348554387fc04ab7d20272b401eddac55c07a; pin=19bd67e1076a84e1d5bd6dbd264a28a46c68c6992de7c75589e2c415ef63e5c0 ;;
   VR7D2A|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x32') version=VR7D2A; commit=d328b6030c5284c0fed25b0c355b8e40e86715c2; pin=1cc656ba35875e42597573999f9b19576d7268101fdc56c10e78ca88790958fd ;;
   TZ6KSM|$'\x31\x2e\x30\x2e\x31\x33\x2d\x72\x33') version=TZ6KSM; commit=2a127949e53820cd5f8db6841e3e3daa0a124419; pin=af512f46349c157ae87dd035a542ad4363f57278fbe20885e03c6f29ba2550d5 ;;
@@ -26,10 +27,10 @@ case "$version" in
   M8SFTQ|$'\x31\x2e\x30\x2e\x37') version=M8SFTQ; commit=f8e4f174bf8137c898c84b0920a2ee1daf67396e; pin=b5ac341d0ccc88c12ac89e250157891788b3942c5af1e1f95cb23eb9602eeb8d ;;
   K3YERP|$'\x31\x2e\x30\x2e\x36') version=K3YERP; commit=0ba3d9d6ad960855c5a1f17f9c8be30c030834c1; pin=4ee6fe4840f0bd16a36c247ba21dd47591c920f009b15ef71cd164211e4ba1c2 ;;
   RKATUS|$'\x31\x2e\x30\x2e\x35\x2d\x72\x33') version=RKATUS; commit=0014f96ee895be28ba6ccb4512b560f2e2cd846d; pin=b9295339292e82691538961a79852c8fc369f88a82e7a705204c7226f7f056c3 ;;
-  *) die '可用版本代号：FM8Q3K VR7D2A TZ6KSM G937J7 R7FQ9C NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
+  *) die '可用版本代号：H7P9W3 FM8Q3K VR7D2A TZ6KSM G937J7 R7FQ9C NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
 esac
 printf 'VLink %s\n' "$version"
-if [[ $version != FM8Q3K ]]; then
+if [[ $version != H7P9W3 ]]; then
   printf '%s\n' '已选择历史版本，可能存在已知问题或未修复的安全风险。' >&2
 fi
 f=$(mktemp /var/tmp/vlink-entry.XXXXXXXXXX)

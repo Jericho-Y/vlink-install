@@ -1,12 +1,12 @@
 # VLink 安装与维护
 
-[下载 1.0.14-r4](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.14-r4) · [直接校验](#下载后先校验) · [遇到问题](#遇到问题)
+[下载 1.0.14-r5](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.14-r5) · [直接校验](#下载后先校验) · [遇到问题](#遇到问题)
 
 VLink 在你管理的 Linux 服务器上部署管理后台、用户网站和节点。 新建和重建的节点容器通过本机 127.0.0.2 直连 Cloudflare 官方加密 DNS。部署需要本机该回环地址的 TCP 和 UDP 53 端口可用，且可访问官方 DoH。可以在同一台机器上安装，也可以让不同服务器分别承担管理和节点工作。这个仓库提供官方安装入口、发布记录和校验值。
 
-**1.0.14-r4 支持从同一个入口安装和升级。** 空机进入安装向导，已登记的服务器显示当前版本和可用操作。先升级面板，再升级节点。若原服务器意外出现新装菜单，请退出并检查登记信息。
+**1.0.14-r5 支持从同一个入口安装和升级。** 空机进入安装向导，已登记的服务器显示当前版本和可用操作。先升级面板，再升级节点。若原服务器意外出现新装菜单，请退出并检查登记信息。
 
-已登记的 1.0.13-r3 定制双协议主机可按核验过的迁移路径升级。安装器先加密备份和回读，再更新管理功能，保留协议核心、身份和配置。应用文件不匹配时停止，切换失败时恢复原文件。恢复工具将归档和 SQL 还原到隔离目录，不自动导入或激活旧凭据。已配置集中管理的定制部署可由管理员逐台更新预先核准的版本，普通安装不会自动开启集中管理。本修订还支持在符合原始文件校验的历史建库前断点续装。
+已登记的 1.0.13-r3 定制双协议主机可按核验过的迁移路径升级。安装器先加密备份和回读，再更新管理功能，保留协议核心、身份和配置。应用文件不匹配时停止，切换失败时恢复原文件。恢复工具将归档和 SQL 还原到隔离目录，不自动导入或激活旧凭据。已接入签名通道的定制部署自动检查 GitHub 正式版，由管理员点击后逐台备份和升级，普通安装不会自动开启集中管理。本修订为已配置固定转发的定制主机增加了服务和配置文件备份。新装不会自动开放中转端口。
 
 **按需下载。** 网站包约 17.6 MiB，保留启动必需的 Composer 依赖。首次需要验收线路时再自动取回约 22.2 MiB 的 Mihomo，无法取得时待验收节点保持隐藏。节点和自动证书组件按配置下载。
 
@@ -39,7 +39,7 @@ if [ -f /usr/bin/curl ];then curl -fsSO https://raw.githubusercontent.com/Jerich
 不填代号时安装最新正式版。**指定版本时**，只需在末尾加上六位代号。
 
 ~~~bash
-if [ -f /usr/bin/curl ];then curl -fsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;else wget -O vlink.sh https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;fi && bash vlink.sh FM8Q3K
+if [ -f /usr/bin/curl ];then curl -fsSO https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;else wget -O vlink.sh https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh;fi && bash vlink.sh H7P9W3
 ~~~
 
 代号区分大小写，未收录的代号会停止安装。历史版本可能存在已知问题。
@@ -66,14 +66,14 @@ bash vlink.sh --check
 
 检查可使用普通用户，会取回公开参数和加密核心，验证长度和 SHA-256，解密后核对明文摘要并检查 Bash 语法。检查结束后清理临时文件，不启动安装或下载业务组件。
 
-| 1.0.14-r4 入口 | SHA-256 |
+| 1.0.14-r5 入口 | SHA-256 |
 | --- | --- |
-| [当前 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh) | `3c5bfe1c0afc71f8ab852c0620d08da0e1fca1e7c9729331f515b70510793f1b` |
-| [原固定版 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/FM8Q3K/vlink.sh) | `3c5bfe1c0afc71f8ab852c0620d08da0e1fca1e7c9729331f515b70510793f1b` |
-| [原始常规入口](install/install_vlink.sh) | `19bd67e1076a84e1d5bd6dbd264a28a46c68c6992de7c75589e2c415ef63e5c0` |
-| [历史归档恢复](install/restore/install_vlink.sh) | `2034a21e483b1026b5de9d4bc0e9c2427a940e32bd781b3558ee81077df019ec` |
+| [当前 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/vlink.sh) | `11dbe066c303c022a88efa4e50745282af876e269f6576c539c96ab4dee773d5` |
+| [原固定版 vlink.sh](https://raw.githubusercontent.com/Jericho-Y/vlink-install/H7P9W3/vlink.sh) | `11dbe066c303c022a88efa4e50745282af876e269f6576c539c96ab4dee773d5` |
+| [原始常规入口](install/install_vlink.sh) | `b9c7abc34517a1cf8e58649f2d00c0782a1559aa48082bedf12669528f0a3139` |
+| [历史归档恢复](install/restore/install_vlink.sh) | `1418d7e1ab96a5419eb4d26cd92e0827bb06fc41f4ac22f232b58c6c9689a7a0` |
 
-每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.14-r4)。
+每个入口仅包含下载、校验、自动解密和启动所需的通用逻辑。**无需安装码**。公开参数随版本提供，安装主机可以取得解密后的程序。请从可信来源取得入口或独立核对摘要。组件包含依赖、上游源码及相应许可证，详见[版本附件](https://github.com/Jericho-Y/vlink-install/releases/tag/v1.0.14-r5)。
 
 ## 维护和恢复
 
