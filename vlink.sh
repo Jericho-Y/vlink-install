@@ -9,9 +9,10 @@ die() { printf '%s\n' "$*" >&2; exit 1; }
 options=()
 if [[ ${1-} == --check ]]; then options+=(--check); shift; fi
 (( $# <= 1 )) || die '用法：bash vlink.sh [--check] [版本代号]'
-version=${1-H7P9W3}
+version=${1-CVHUUD}
 version=${version#v}
 case "$version" in
+  CVHUUD|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x37') version=CVHUUD; commit=5f683590b0fbcb5aa50b8c160c5f7e321f78639e; pin=6e4eddf65510464e160e86cb230efdb88fb8c9b5cde8f0a4a15beea1a674b7f5 ;;
   H7P9W3|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x35') version=H7P9W3; commit=a9e9a5437288a7bc521604653393423f5d0b46fa; pin=b9c7abc34517a1cf8e58649f2d00c0782a1559aa48082bedf12669528f0a3139 ;;
   FM8Q3K|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x34') version=FM8Q3K; commit=5ef348554387fc04ab7d20272b401eddac55c07a; pin=19bd67e1076a84e1d5bd6dbd264a28a46c68c6992de7c75589e2c415ef63e5c0 ;;
   VR7D2A|$'\x31\x2e\x30\x2e\x31\x34\x2d\x72\x32') version=VR7D2A; commit=d328b6030c5284c0fed25b0c355b8e40e86715c2; pin=1cc656ba35875e42597573999f9b19576d7268101fdc56c10e78ca88790958fd ;;
@@ -27,10 +28,10 @@ case "$version" in
   M8SFTQ|$'\x31\x2e\x30\x2e\x37') version=M8SFTQ; commit=f8e4f174bf8137c898c84b0920a2ee1daf67396e; pin=b5ac341d0ccc88c12ac89e250157891788b3942c5af1e1f95cb23eb9602eeb8d ;;
   K3YERP|$'\x31\x2e\x30\x2e\x36') version=K3YERP; commit=0ba3d9d6ad960855c5a1f17f9c8be30c030834c1; pin=4ee6fe4840f0bd16a36c247ba21dd47591c920f009b15ef71cd164211e4ba1c2 ;;
   RKATUS|$'\x31\x2e\x30\x2e\x35\x2d\x72\x33') version=RKATUS; commit=0014f96ee895be28ba6ccb4512b560f2e2cd846d; pin=b9295339292e82691538961a79852c8fc369f88a82e7a705204c7226f7f056c3 ;;
-  *) die '可用版本代号：H7P9W3 FM8Q3K VR7D2A TZ6KSM G937J7 R7FQ9C NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
+  *) die '可用版本代号：CVHUUD H7P9W3 FM8Q3K VR7D2A TZ6KSM G937J7 R7FQ9C NTRAU4 NH5T3N QY3U25 MK9U5R VD6CEE X4A8NT M8SFTQ K3YERP RKATUS' ;;
 esac
 printf 'VLink %s\n' "$version"
-if [[ $version != H7P9W3 ]]; then
+if [[ $version != CVHUUD ]]; then
   printf '%s\n' '已选择历史版本，可能存在已知问题或未修复的安全风险。' >&2
 fi
 f=$(mktemp /var/tmp/vlink-entry.XXXXXXXXXX)
