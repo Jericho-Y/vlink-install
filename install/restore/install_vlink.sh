@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# VLink 1.0.14-r7 | restore | HTTPS + SHA-256 + OpenSSL
+# VLink 1.0.14-r8 | restore | HTTPS + SHA-256 + OpenSSL
+# SPDX-License-Identifier: LicenseRef-MITNC-1.0
 # The release parameter is public. No user-supplied installer password is needed.
 # Run "bash install_vlink.sh --check" to check the controller without running it.
 set +x
@@ -8,7 +9,7 @@ umask 077
 export PATH=/usr/bin:/bin LC_ALL=C.UTF-8
 unset BASH_ENV ENV CDPATH LD_PRELOAD LD_LIBRARY_PATH OPENSSL_CONF OPENSSL_MODULES
 die() { printf '%s\n' "$*" >&2; exit 1; }
-readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.14-r7/' mirror='https://vlink.ovbin.net/install/'
+readonly primary='https://github.com/Jericho-Y/vlink-install/releases/download/v1.0.14-r8/' mirror='https://vlink.ovbin.net/install/'
 check=0
 if [[ ${1-} == --check ]]; then check=1; shift; fi
 sources=("$primary" "$mirror")
@@ -96,15 +97,15 @@ fetch() {
   done
   die '两个来源均未通过校验，已停止。请核对网络、系统时间和安装命令。'
 }
-fetch 'bootstrap-v1.0.14-r7.txt' "$work/parameter" '65' 'd4d55d37342d0de65b165a1b3976d13d6bf216c8e366b70eee0a267aefff5815'
-fetch 'restore-v1.0.14-r7.enc' "$work/controller" '430528' '1f69eb41b2f6678897da1fc04e0c6fa42feec730376f3ce972e2b53c6d656264'
+fetch 'bootstrap-v1.0.14-r8.txt' "$work/parameter" '65' '18f1f122881e745de6a874a98163096ceb9066fa20e414f60dc5eadb4bd396e6'
+fetch 'restore-v1.0.14-r8.enc' "$work/controller" '446688' 'ac62261fa3e43cd0d4f250b514d443f834e07f04f530d9caf944b0ad495130fc'
 openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -md sha256 \
   -pass file:"$work/parameter" -in "$work/controller" -out "$work/installer.sh" \
   || die '解密失败，请核对 OpenSSL 版本和下载入口。'
-matches "$work/installer.sh" '430498' '0169bc77f1dbdfea94b7c67f081823c130ceea7340c0a113e60cb0a6656a192c' || die '安装程序摘要不匹配，已停止。'
+matches "$work/installer.sh" '446670' 'f7f2db45e986b911eb0d44512500f334109347afb47014a196be2defe4139947' || die '安装程序摘要不匹配，已停止。'
 bash -n "$work/installer.sh" || die '安装程序语法校验失败，已停止。'
 if [[ $check == 1 ]]; then
-  printf '%s\n' 'VLink 1.0.14-r7 restore 核心校验通过。未执行安装，未下载业务组件。'
+  printf '%s\n' 'VLink 1.0.14-r8 restore 核心校验通过。未执行安装，未下载业务组件。'
   exit 0
 fi
 bash "$work/installer.sh" "$@"
