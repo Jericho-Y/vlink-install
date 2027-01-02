@@ -91,7 +91,7 @@ bash vlink.sh --check
 **GitHub**
 
 ```bash
-curl -qfsS https://raw.githubusercontent.com/Jericho-Y/vlink-install/5f683590b0fbcb5aa50b8c160c5f7e321f78639e/install/restore/install_vlink.sh -o install_vlink.sh && bash install_vlink.sh restore
+u=https://raw.githubusercontent.com/Jericho-Y/vlink-install/install/install/restore/install_vlink.sh; if [ -f /usr/bin/curl ]; then curl -fsS "$u" -o install_vlink.sh; else wget -O install_vlink.sh "$u"; fi && bash install_vlink.sh restore
 ```
 
 在新主机选择 M 后按归档类型继续。可用 `bash install_vlink.sh --check restore` 检查对应核心。备份解密仍需原密钥。
